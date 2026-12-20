@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#2563eb" />
-  <title>Adra ¡¤ Glucosa e Insulina</title>
+  <title>Adra Â· Glucosa e Insulina</title>
   <style>
     :root {
       --bg: #f6f7fb;
@@ -55,18 +55,18 @@
   </style>
 </head>
 <body>
-  <h1>?? Adra ¡¤ Control de Diabetes</h1>
-  <div class="sub">3 glucosas/d¨ªa ¡¤ 2 insulinas/d¨ªa ¡¤ Fotos y curva local</div>
+  <h1>ğŸ± Adra Â· Control de Diabetes</h1>
+  <div class="sub">3 glucosas/dÃ­a Â· 2 insulinas/dÃ­a Â· Fotos y curva local</div>
 
   <div class="card">
     <div class="row" style="justify-content: space-between; margin-bottom: 8px;">
       <strong>Curva de glucosa e insulina</strong>
       <div class="row">
         <select id="curveRange" style="width: auto;">
-          <option value="1">1 d¨ªa</option>
-          <option value="7" selected>7 d¨ªas</option>
-          <option value="14">14 d¨ªas</option>
-          <option value="30">30 d¨ªas</option>
+          <option value="1">1 dÃ­a</option>
+          <option value="7" selected>7 dÃ­as</option>
+          <option value="14">14 dÃ­as</option>
+          <option value="30">30 dÃ­as</option>
         </select>
         <input type="date" id="curveDate" style="width: auto;" />
       </div>
@@ -76,17 +76,17 @@
   </div>
 
   <div class="card">
-    <strong>Nueva medici¨®n de glucosa</strong>
+    <strong>Nueva mediciÃ³n de glucosa</strong>
     <div class="grid" style="margin-top: 10px;">
       <div>
         <label>Fecha y hora</label>
         <input type="datetime-local" id="gTime" />
       </div>
       <div>
-        <label>Toma del d¨ªa</label>
+        <label>Toma del dÃ­a</label>
         <select id="gSlot">
-          <option value="Ma?ana">Ma?ana (1/3)</option>
-          <option value="Mediod¨ªa">Mediod¨ªa (2/3)</option>
+          <option value="MaÃ±ana">MaÃ±ana (1/3)</option>
+          <option value="MediodÃ­a">MediodÃ­a (2/3)</option>
           <option value="Noche">Noche (3/3)</option>
         </select>
       </div>
@@ -95,7 +95,7 @@
         <input type="number" id="gValue" placeholder="Ej. 240" min="1" max="900" />
       </div>
       <div>
-        <label>Foto del gluc¨®metro</label>
+        <label>Foto del glucÃ³metro</label>
         <input type="file" id="gPhoto" accept="image/*" capture="environment" />
       </div>
     </div>
@@ -144,7 +144,7 @@
         <span id="modalCaption"></span>
         <button id="closeModal" type="button">Cerrar</button>
       </div>
-      <img id="modalImg" alt="Foto ampliada del gluc¨®metro" />
+      <img id="modalImg" alt="Foto ampliada del glucÃ³metro" />
     </div>
   </div>
 
@@ -258,14 +258,14 @@
       // Leyenda
       ctx.font = '12px system-ui';
       ctx.fillStyle = '#2563eb';
-      ctx.fillText('¡ñ Glucosa (mg/dL)', pad.left, 14);
+      ctx.fillText('â— Glucosa (mg/dL)', pad.left, 14);
       ctx.fillStyle = '#15803d';
-      ctx.fillText('¡ø Insulina (UI)', pad.left + 135, 14);
+      ctx.fillText('â–² Insulina (UI)', pad.left + 135, 14);
 
       if (!glucoseItems.length && !insulinItems.length) {
         ctx.fillStyle = '#64748b';
         ctx.font = '14px system-ui';
-        ctx.fillText(`Sin registros en los ¨²ltimos ${days} d¨ªas`, pad.left + 16, pad.top + 40);
+        ctx.fillText(`Sin registros en los Ãºltimos ${days} dÃ­as`, pad.left + 16, pad.top + 40);
         document.getElementById('curveSummary').textContent = '';
         return;
       }
@@ -284,7 +284,7 @@
         return pad.left + ((ms - startMs) / spanMs) * plotW;
       };
 
-      // Marcas verticales y tri¨¢ngulos de insulina
+      // Marcas verticales y triÃ¡ngulos de insulina
       insulinItems.forEach(ins => {
         const x = xForMs(ins.ms);
         ctx.save();
@@ -343,11 +343,11 @@
         const avg = (vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(0);
         const totalIns = insulinItems.reduce((acc, i) => acc + Number(i.units || 0), 0);
         document.getElementById('curveSummary').textContent =
-          `¨²ltimos ${days} d¨ªas ¡¤ M¨ªn: ${min} ¡¤ M¨¢x: ${max} ¡¤ Media: ${avg} mg/dL (${glucoseItems.length} glucosas ¡¤ ${insulinItems.length} insulinas, ${totalIns} UI)`;
+          `Ãšltimos ${days} dÃ­as Â· MÃ­n: ${min} Â· MÃ¡x: ${max} Â· Media: ${avg} mg/dL (${glucoseItems.length} glucosas Â· ${insulinItems.length} insulinas, ${totalIns} UI)`;
       } else {
         const totalIns = insulinItems.reduce((acc, i) => acc + Number(i.units || 0), 0);
         document.getElementById('curveSummary').textContent =
-          `¨²ltimos ${days} d¨ªas ¡¤ Sin glucosas ¡¤ ${insulinItems.length} insulinas (${totalIns} UI)`;
+          `Ãšltimos ${days} dÃ­as Â· Sin glucosas Â· ${insulinItems.length} insulinas (${totalIns} UI)`;
       }
     }
 
@@ -358,8 +358,8 @@
       const modalCaption = document.getElementById('modalCaption');
       modalImg.src = rec.photo;
       modalCaption.textContent = rec.type === 'glucose'
-        ? `Glucosa ¡¤ ${rec.slot} ¡¤ ${rec.value} mg/dL ¡¤ ${rec.time.replace('T', ' ')}`
-        : `Insulina ¡¤ ${rec.units} UI ¡¤ ${rec.time.replace('T', ' ')}`;
+        ? `Glucosa Â· ${rec.slot} Â· ${rec.value} mg/dL Â· ${rec.time.replace('T', ' ')}`
+        : `Insulina Â· ${rec.units} UI Â· ${rec.time.replace('T', ' ')}`;
       modal.classList.add('open');
     }
 
@@ -383,9 +383,9 @@
         const div = document.createElement('div');
         div.className = 'entry';
         const safeSlot = escapeHtml(r.slot || '');
-        const safeNote = r.note ? `¡¤ ${escapeHtml(r.note)}` : '';
+        const safeNote = r.note ? `Â· ${escapeHtml(r.note)}` : '';
         const badge = r.type === 'glucose'
-          ? `<span class="pill">Glucosa ¡¤ ${safeSlot}</span> <strong>${escapeHtml(r.value)} mg/dL</strong>`
+          ? `<span class="pill">Glucosa Â· ${safeSlot}</span> <strong>${escapeHtml(r.value)} mg/dL</strong>`
           : `<span class="pill" style="background:#dcfce7;color:#15803d;">Insulina</span> <strong>${escapeHtml(r.units)} UI</strong> ${safeNote}`;
 
         div.innerHTML = `
@@ -394,7 +394,7 @@
             <div class="sub" style="margin:4px 0 0;">${escapeHtml(r.time.replace('T', ' '))}</div>
           </div>
           <div class="row">
-            ${r.photo ? `<img class="thumb" src="${r.photo}" data-photo="${escapeHtml(r.id)}" alt="Foto gluc¨®metro" />` : ''}
+            ${r.photo ? `<img class="thumb" src="${r.photo}" data-photo="${escapeHtml(r.id)}" alt="Foto glucÃ³metro" />` : ''}
             <button class="danger" data-del="${escapeHtml(r.id)}">Borrar</button>
           </div>
         `;
